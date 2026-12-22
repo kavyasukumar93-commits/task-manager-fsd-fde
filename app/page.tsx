@@ -19,7 +19,7 @@ export default function Home() {
     const validationError = validateTaskInput(newTask);
     if (validationError) {
       setActionError(validationError);
-      return;
+      return false;
     }
 
     setActionError("");

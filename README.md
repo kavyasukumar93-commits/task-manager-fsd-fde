@@ -126,10 +126,9 @@ The following static verification commands were run in `taskmanager/` and passed
 - **No persistence**: Tasks are stored in React state only; reloading the browser clears all tasks.
 - **No automated test suite**: Only TypeScript, ESLint, and production build checks are automated.
 - **Form error scoping**: Both `TaskForm` and `EditTaskModal` store validation messages in a single `error` string displayed beneath the title input, and changing `priority` or `dueDate` does not clear that error until resubmission.
-- **Unconditional form reset**: `onAddTask` returns `void`, so `TaskForm` resets its fields even if the parent handler were to reject a task.
 - **Stale snapshot checks in handlers**: `handleToggleTask`, `handleEditTask`, and `handleDeleteTask` check `tasks.some(...)` against the render-time closure before calling functional `setTasks((prev) => ...)`, which can drift under rapid same-tick updates.
 - **Edit modal state & error visibility**: `editingTask` holds a full `Task` copy instead of an `editingTaskId`, and handler-level errors set during editing render in the page banner behind the `z-50` modal overlay.
 - **Modal keyboard focus management**: `EditTaskModal` closes on `Escape` and backdrop click, but does not trap `Tab` focus inside the dialog or restore focus to the triggering **Edit** button on close.
 - **`crypto.randomUUID()` context requirement**: Generating task IDs with `crypto.randomUUID()` requires a secure context (`https://` or `localhost`) and can throw on plain HTTP LAN URLs without a fallback.
 - **Date parsing edge cases**: `parseLocalDate` in `TaskCard.tsx` uses `new Date(year, month - 1, day)` (which maps years `0–99` to `1900–1999`) and does not reject rollover dates if a task bypasses `validateTaskInput`.
-- **Component naming**: `components/TaskList.tsx` currently renders a single `TaskCard` rather than the list container itself (kept for prop compatibility).
+
